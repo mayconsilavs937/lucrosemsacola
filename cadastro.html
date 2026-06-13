@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente - Embracon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .embracon-red { color: #E30613; }
+        .bg-embracon-red { background-color: #E30613; }
+        .input-group {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+        }
+        .input-group:focus-within {
+            border-color: #E30613;
+            box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.05);
+        }
+        .step-pill {
+            height: 4px;
+            flex: 1;
+            border-radius: 2px;
+            background-color: #e5e7eb;
+        }
+        .step-pill.active {
+            background-color: #E30613;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b px-4 py-4 sticky top-0 z-10">
+        <div class="max-w-xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="chevron-left" class="w-6 h-6 text-gray-600"></i>
+                </a>
+                <h1 class="font-bold text-gray-800">Ficha de Cadastro</h1>
+            </div>
+            <img src="incone pequeno.png" alt="Logo" class="w-8 h-8">
+        </div>
+    </header>
+
+    <main class="flex-1 p-4 max-w-xl mx-auto w-full">
+        
+        <!-- Progress Steps -->
+        <div class="flex gap-2 mb-8">
+            <div class="step-pill active"></div>
+            <div class="step-pill active"></div>
+            <div class="step-pill"></div>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Dados Cadastrais</h2>
+            <p class="text-sm text-gray-500 mt-1">Preencha as informações abaixo para realizar sua adesão.</p>
+        </div>
+
+        <form class="space-y-6 pb-24">
+            
+            <!-- Personal Info -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Informações Pessoais</h3>
+                
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Nome Completo</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Ex: Maria Silva Sauro">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">CPF</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="000.000.000-00">
+                    </div>
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Data de Nascimento</label>
+                        <input type="date" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">E-mail</label>
+                    <input type="email" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="exemplo@email.com">
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Telefone / WhatsApp</label>
+                    <input type="tel" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="(00) 00000-0000">
+                </div>
+            </div>
+
+            <!-- Address Info -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Endereço Residencial</h3>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="col-span-1 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">CEP</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="00000-000">
+                    </div>
+                    <div class="col-span-2 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Logradouro</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Rua, Avenida, etc">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Número</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="123">
+                    </div>
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Bairro</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Centro">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="col-span-3 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Cidade</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="São Paulo">
+                    </div>
+                    <div class="col-span-1 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">UF</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="SP">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Info -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Dados Profissionais</h3>
+                
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Profissão / Ocupação</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Ex: Analista de Sistemas">
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Nome da Empresa</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Empresa onde trabalha">
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Documentação Digital</h3>
+                
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer group">
+                        <div class="p-3 bg-gray-100 rounded-full group-hover:bg-red-50 transition-colors">
+                            <i data-lucide="camera" class="w-6 h-6 text-gray-400 group-hover:text-embracon-red"></i>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-700">Foto do Documento (Frente)</span>
+                        <span class="text-[10px] text-gray-400 uppercase font-bold">RG, CNH ou RNE</span>
+                    </div>
+
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer group">
+                        <div class="p-3 bg-gray-100 rounded-full group-hover:bg-red-50 transition-colors">
+                            <i data-lucide="camera" class="w-6 h-6 text-gray-400 group-hover:text-embracon-red"></i>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-700">Foto do Documento (Verso)</span>
+                        <span class="text-[10px] text-gray-400 uppercase font-bold">Obrigatório verso legível</span>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Footer Action -->
+    <footer class="p-4 bg-white border-t fixed bottom-0 inset-x-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="max-w-xl mx-auto">
+            <button class="w-full bg-embracon-red text-white py-4 rounded-2xl font-bold shadow-lg shadow-red-200 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                Finalizar Cadastro
+                <i data-lucide="check" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
